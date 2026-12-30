@@ -1,0 +1,171 @@
+#!/opt/homebrew/bin/python3
+import sys, json, time, fcntl, subprocess as sp
+from pathlib import Path
+H=Path.home()
+P=H/'.config/pluto-mac'
+Y=H/'.local/bin/yabai'
+names='mercury venus earth mars jupiter saturn uranus neptune pluto sol'.split()
+def y(*args):
+ return sp.check_output([Y,'-m',*map(str,args)],text=True,timeout=4)
+def query(key):return json.loads(y('query','--'+key))
+def ordinary(rows):return [s for s in rows if not s['is-native-fullscreen']]
+def identity(s):return s['uuid'] or str(s['id'])
+def store(name,body):
+ path=P/name
+ tmp=path.with_suffix('.new')
+ tmp.write_text(json.dumps(body))
+ tmp.replace(path)
+def load(name):
+ try:return json.loads((P/name).read_text())
+ except (OSError,ValueError):return {}
+def slots(rows,reserve=None):
+ old=load('slots.json')
+ normal=ordinary(rows)
+ out={old[identity(s)]:s for s in normal if identity(s) in old}
+ for s in normal:
+  if identity(s) not in old:
+   n=reserve if reserve and reserve not in out else next(i for i in range(1,len(rows)+2) if i not in out)
+   out[n]=s
+ new={identity(s):n for n,s in out.items()}
+ if new!=old:store('slots.json',new)
+ return out
+def empty(rows,s):
+ return (not s['is-native-fullscreen'] and not s['is-visible'] and not s['has-focus']
+  and not s['windows'] and len(ordinary(rows))>1 and len({x['display'] for x in rows})==1
+  and not any(w['space']==s['index'] for w in query('windows')))
+def guard(sid,index):
+ rows=query('spaces')
+ s=next((r for r in rows if r['id']==sid and r['index']==index),None)
+ if not s or not empty(rows,s):sys.exit(1)
+def mc(op,rows,s=None):
+ pos=s['index'] if s else 0
+ num=ordinary(rows).index(s)+1 if s else len(ordinary(rows))+1
+ sp.run([P/'mission',op,str(len(rows)),str(pos),str(num),P/'desktop',str(s['id'] if s else 0)],check=True,timeout=10)
+ if op in ('add','create','close'):
+  for _ in range(16):
+   if len(query('spaces'))!=len(rows):break
+   time.sleep(.04)
+def refresh(by,wall):
+ args=['/opt/homebrew/bin/sketchybar']
+ for i in range(1,11):
+  s=by.get(i)
+  args+=['--set',f'space.{i}']
+  if not s or not (s['is-visible'] or s['windows']):
+   args+=['drawing=off']
+   continue
+  a=s['has-focus']
+  args+=['drawing=on','label='+str(i%10),'background.drawing='+('on' if a else 'off'),'background.corner_radius=0','label.color='+('0xff41d9e8' if a else '0xffa4b9d1')]
+ sp.run(args+['--set','layout','label=bsp'],timeout=3)
+ if wall and not (P/'static').exists() and (H/'.local/state/omarchy-mac/current-theme').read_text().strip()=='pluto-neon':
+  ds=query('displays')
+  if len(ds)==1:
+   for n,s in by.items():
+    if s['is-visible'] and n<=10:
+     sp.run([P/'sky',str(ds[0]['id']),H/'Pictures/omarchy-themes/pluto-neon'/(names[n-1]+'.png')],timeout=5)
+def focus(dest):
+ for win in dest['windows']:
+  try:y('window','--focus',win);return
+  except sp.CalledProcessError:pass
+ rows=query('spaces')
+ s=next(x for x in rows if x['id']==dest['id'])
+ if not s['has-focus']:mc('focus',rows,s)
+def click(dest,cur):
+ if not cur or cur['id']==dest['id']:return
+ focus(dest)
+ # Don't block the bar or override navigation that followed the click.
+ fcntl.flock(lock,fcntl.LOCK_UN)
+ time.sleep(.55)
+ rows=query('spaces')
+ if not any(s['id']==cur['id'] and s['has-focus'] for s in rows):return
+ retry=next((s for s in rows if s['id']==dest['id']),None)
+ if retry and retry['windows']:
+  focus(retry)
+def run(op,target=None):
+ rows=query('spaces')
+ if not rows:return
+ by=slots(rows)
+ cur=next((s for s in rows if s['has-focus']),None)
+ if op in ('wrap','retry-wrap'):
+  start,end=map(int,target.split(':'))
+  if not cur or cur['id']!=start:return
+  chain=[x for x in rows if x['display']==cur['display']]
+  if len(chain)<2 or {start,end}!={chain[0]['id'],chain[-1]['id']}:return
+  dest=next(x for x in chain if x['id']==end)
+  focus(dest)
+  if op=='retry-wrap':return
+  fcntl.flock(lock,fcntl.LOCK_UN)
+  time.sleep(.65)
+  fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+  run('retry-wrap',target)
+  return
+ if op in ['sync','bar']:
+  refresh(by,op=='sync')
+  return
+ if op=='cleanup':
+  if not cur or cur['is-native-fullscreen'] or (P/'disabled').exists() or len({r['display'] for r in rows})!=1:return
+  prior=load('empty.json')
+  now=time.time()
+  pending={}
+  for s in ordinary(rows):
+   if s['is-visible'] or s['windows']:continue
+   tag=identity(s)
+   pending[tag]=prior.get(tag,now)
+   if now-pending[tag]>4 and empty(rows,s):
+    pending[tag]=now+45
+    store('empty.json',{**prior,**pending})
+    mc('close',rows,s)
+    refresh(slots(query('spaces')),True)
+    return
+  if prior!=pending:store('empty.json',pending)
+  return
+ if target=='recent':return y('space','--focus','recent')
+ if target in ('next','prev'):
+  return focus(rows[(rows.index(cur)+(1 if target=='next' else -1))%len(rows)])
+ n=int(target)
+ if not 1<=n<=10:return
+ win=None
+ if op in ('move','send'):
+  w=json.loads(y('query','--windows','--window'))
+  if w['is-native-fullscreen']:raise ValueError('Exit full screen before moving a window')
+  win=w['id']
+ dest=by.get(n)
+ if op=="click":return click(dest,cur) if dest else None
+ if not dest and win:raise ValueError('Open the destination desktop first')
+ if not dest:
+  if len(query('displays'))!=1:raise ValueError('Dynamic desktops require one display')
+  mc('create',rows)
+  after=query('spaces')
+  added=[s for s in ordinary(after) if s['id'] not in {r['id'] for r in rows}]
+  if len(added)!=1:raise ValueError('Desktop creation was not confirmed')
+  dest=slots(after,n)[n]
+  if not win:
+   for _ in range(12):
+    if any(x['id']==dest['id'] and x['has-focus'] for x in after):return
+    time.sleep(.045)
+    after=query('spaces')
+ if cur and dest['id']==cur['id']:return
+ if win:
+  def arrived():
+   return any(s['id']==dest['id'] and win in s['windows'] for s in query('spaces'))
+  try:y('window',win,'--space',dest['index'])
+  except sp.CalledProcessError:pass
+  for _ in range(5):
+   if arrived():break
+   time.sleep(.055)
+  if not arrived():raise RuntimeError('Move not confirmed')
+  refresh(slots(query('spaces')),False)
+  if op=='send':return
+  return y('window','--focus',win)
+ focus(dest)
+if __name__=='__main__':
+ op=sys.argv[1]
+ if op=='guard':guard(*map(int,sys.argv[2:]));sys.exit()
+ with open(P/'desktop.lock','a') as lock:
+  try:
+   fcntl.flock(lock,fcntl.LOCK_EX|(fcntl.LOCK_NB if op=='bar' else 0))
+   run(*sys.argv[1:])
+  except BlockingIOError:pass
+  except Exception as e:
+   with open(P/'desktop-errors.log','a') as log:print(time.ctime(),op,e,file=log)
+   if op not in ('sync','bar','cleanup'):sp.run(['osascript','-e','display notification "Could not complete the desktop action. See desktop-errors.log." with title "Pluto"'])
+   sys.exit(1)

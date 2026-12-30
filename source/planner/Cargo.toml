@@ -1,0 +1,23 @@
+[package]
+name = "omarchy-planner"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.89"
+
+[dependencies]
+chrono = { version = "0.4", default-features = false }
+eframe = { version = "0.32.3", default-features = false, features = ["default_fonts", "glow", "wayland", "x11"] }
+rusqlite = { version = "0.37", features = ["bundled"] }
+
+[profile.release]
+opt-level = 2
+strip = true
+
+[target.'cfg(target_os = "macos")'.dependencies]
+dispatch2 = "0.3"
+libc = "0.2"
+objc2 = "0.6"
+objc2-app-kit = { version = "0.3", default-features = false, features = ["NSApplication", "NSEvent", "NSResponder", "NSRunningApplication", "NSScreen", "NSView", "NSWindow"] }
+objc2-foundation = { version = "0.3", default-features = false, features = ["NSArray", "NSGeometry"] }
+raw-window-handle = "0.6"
+serde_json = "1"

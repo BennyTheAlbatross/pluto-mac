@@ -1,0 +1,200 @@
+{
+  "style": {
+    "icon": "",
+    "label": "Style",
+    "aliases": [
+      "appearance"
+    ]
+  },
+  "trigger": {
+    "icon": "󱓞",
+    "label": "Trigger",
+    "aliases": [
+      "capture",
+      "screenshot"
+    ]
+  },
+  "setup": {
+    "icon": "",
+    "label": "Setup",
+    "aliases": [
+      "settings",
+      "config"
+    ]
+  },
+  "learn": {
+    "icon": "󰧑",
+    "label": "Learn"
+  },
+  "system": {
+    "icon": "",
+    "label": "System",
+    "aliases": [
+      "power"
+    ]
+  },
+  "style.theme": {
+    "icon": "󰸌",
+    "label": "Theme",
+    "aliases": [
+      "theme",
+      "themes"
+    ],
+    "action": "$OMARCHY_BIN/theme_menu.sh"
+  },
+  "style.background": {
+    "icon": "",
+    "label": "Background",
+    "aliases": [
+      "wallpaper"
+    ],
+    "action": "$OMARCHY_BIN/bg_menu.sh"
+  },
+  "style.background-next": {
+    "icon": "󰒭",
+    "label": "Next Background",
+    "action": "python3 $OMARCHY_BIN/theme.py bg next"
+  },
+  "style.bar": {
+    "icon": "󰍜",
+    "label": "Menu Bar"
+  },
+  "style.bar.toggle": {
+    "icon": "󰔌",
+    "label": "Toggle",
+    "action": "sketchybar --bar hidden=toggle"
+  },
+  "trigger.screenshot": {
+    "icon": "󰹑",
+    "label": "Screenshot (region)",
+    "aliases": [
+      "capture",
+      "screen"
+    ],
+    "action": "screencapture -i \"$HOME/Desktop/Screenshot $(date '+%Y-%m-%d at %H.%M.%S').png\""
+  },
+  "trigger.screenshot-window": {
+    "icon": "󰖯",
+    "label": "Screenshot (window)",
+    "action": "screencapture -iW \"$HOME/Desktop/Screenshot $(date '+%Y-%m-%d at %H.%M.%S').png\""
+  },
+  "trigger.screenrecord": {
+    "icon": "󰕧",
+    "label": "Screen recording",
+    "aliases": [
+      "record",
+      "video"
+    ],
+    "action": "screencapture -v \"$HOME/Desktop/Recording $(date '+%Y-%m-%d at %H.%M.%S').mov\""
+  },
+  "trigger.color": {
+    "icon": "󰸌",
+    "label": "Colour picker",
+    "aliases": [
+      "color",
+      "pick"
+    ],
+    "action": "open -a \"Digital Color Meter\""
+  },
+  "setup.keybindings": {
+    "icon": "",
+    "label": "Edit keybindings",
+    "aliases": [
+      "skhd",
+      "config"
+    ],
+    "action": "open -t \"$HOME/.config/skhd/skhdrc\""
+  },
+  "setup.config": {
+    "icon": "",
+    "label": "Edit config"
+  },
+  "setup.config.ghostty": {
+    "icon": "",
+    "label": "Ghostty",
+    "action": "open -t \"$HOME/.config/ghostty/config\""
+  },
+  "setup.config.sketchybar": {
+    "icon": "󰍜",
+    "label": "Bar",
+    "action": "open -t \"$HOME/.config/pluto-mac/bar\""
+  },
+  "setup.config.menu": {
+    "icon": "",
+    "label": "This menu",
+    "action": "open -t \"$HOME/.local/share/omarchy-mac/menu.jsonc\""
+  },
+  "setup.monitors": {
+    "icon": "󰍹",
+    "label": "Displays",
+    "aliases": [
+      "monitor",
+      "screen"
+    ],
+    "action": "open x-apple.systempreferences:com.apple.Displays-Settings.extension"
+  },
+  "setup.input": {
+    "icon": "",
+    "label": "Keyboard",
+    "aliases": [
+      "input",
+      "repeat"
+    ],
+    "action": "open x-apple.systempreferences:com.apple.Keyboard-Settings.extension"
+  },
+  "setup.trackpad": {
+    "icon": "󰟸",
+    "label": "Trackpad",
+    "action": "open x-apple.systempreferences:com.apple.Trackpad-Settings.extension"
+  },
+  "learn.keybindings": {
+    "icon": "",
+    "label": "Keybindings",
+    "aliases": [
+      "keys",
+      "bindings"
+    ],
+    "action": "open -t \"$HOME/.config/pluto-mac/Keys.txt\""
+  },
+  "learn.omarchy": {
+    "icon": "",
+    "label": "Omarchy",
+    "action": "open https://omarchy.org"
+  },
+  "system.screensaver": {
+    "icon": "󱄄",
+    "label": "Screensaver",
+    "action": "open -a ScreenSaverEngine"
+  },
+  "system.lock": {
+    "icon": "",
+    "label": "Lock",
+    "action": "pmset displaysleepnow"
+  },
+  "system.suspend": {
+    "icon": "󰒲",
+    "label": "Suspend",
+    "aliases": [
+      "sleep"
+    ],
+    "action": "pmset sleepnow"
+  },
+  "system.logout": {
+    "icon": "󰍃",
+    "label": "Logout",
+    "action": "osascript -e 'tell application \"System Events\" to log out'"
+  },
+  "system.reboot": {
+    "icon": "󰜉",
+    "label": "Reboot",
+    "aliases": [
+      "restart"
+    ],
+    "action": "osascript -e 'tell application \"System Events\" to restart'"
+  },
+  "system.shutdown": {
+    "icon": "⏻",
+    "label": "Shutdown",
+    "action": "osascript -e 'tell application \"System Events\" to shut down'"
+  }
+}

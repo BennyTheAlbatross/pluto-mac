@@ -1,0 +1,83 @@
+:: default
+:: resize
+# Keep standard Mac shortcuts free.
+alt - 1 : $HOME/.config/pluto-mac/desktop open 1
+alt + shift - 1 : $HOME/.config/pluto-mac/desktop move 1
+alt + ctrl + shift - 1 : $HOME/.config/pluto-mac/desktop send 1
+alt - 2 : $HOME/.config/pluto-mac/desktop open 2
+alt + shift - 2 : $HOME/.config/pluto-mac/desktop move 2
+alt + ctrl + shift - 2 : $HOME/.config/pluto-mac/desktop send 2
+alt - 3 : $HOME/.config/pluto-mac/desktop open 3
+alt + shift - 3 : $HOME/.config/pluto-mac/desktop move 3
+alt + ctrl + shift - 3 : $HOME/.config/pluto-mac/desktop send 3
+alt - 4 : $HOME/.config/pluto-mac/desktop open 4
+alt + shift - 4 : $HOME/.config/pluto-mac/desktop move 4
+alt + ctrl + shift - 4 : $HOME/.config/pluto-mac/desktop send 4
+alt - 5 : $HOME/.config/pluto-mac/desktop open 5
+alt + shift - 5 : $HOME/.config/pluto-mac/desktop move 5
+alt + ctrl + shift - 5 : $HOME/.config/pluto-mac/desktop send 5
+alt - 6 : $HOME/.config/pluto-mac/desktop open 6
+alt + shift - 6 : $HOME/.config/pluto-mac/desktop move 6
+alt + ctrl + shift - 6 : $HOME/.config/pluto-mac/desktop send 6
+alt - 7 : $HOME/.config/pluto-mac/desktop open 7
+alt + shift - 7 : $HOME/.config/pluto-mac/desktop move 7
+alt + ctrl + shift - 7 : $HOME/.config/pluto-mac/desktop send 7
+alt - 8 : $HOME/.config/pluto-mac/desktop open 8
+alt + shift - 8 : $HOME/.config/pluto-mac/desktop move 8
+alt + ctrl + shift - 8 : $HOME/.config/pluto-mac/desktop send 8
+alt - 9 : $HOME/.config/pluto-mac/desktop open 9
+alt + shift - 9 : $HOME/.config/pluto-mac/desktop move 9
+alt + ctrl + shift - 9 : $HOME/.config/pluto-mac/desktop send 9
+alt - 0 : $HOME/.config/pluto-mac/desktop open 10
+alt + shift - 0 : $HOME/.config/pluto-mac/desktop move 10
+alt + ctrl + shift - 0 : $HOME/.config/pluto-mac/desktop send 10
+alt - tab : $HOME/.config/pluto-mac/desktop open next
+alt + shift - tab : $HOME/.config/pluto-mac/desktop open prev
+alt + ctrl - tab : $HOME/.config/pluto-mac/desktop open recent
+cmd + ctrl + alt + shift - left : $HOME/.local/bin/yabai -m window --focus west
+cmd + ctrl + alt + shift - h : $HOME/.local/bin/yabai -m window --swap west
+cmd + ctrl + alt + shift - a : $HOME/.local/bin/yabai -m window --insert west
+cmd + ctrl + alt + shift - down : $HOME/.local/bin/yabai -m window --focus south
+cmd + ctrl + alt + shift - j : $HOME/.local/bin/yabai -m window --swap south
+cmd + ctrl + alt + shift - s : $HOME/.local/bin/yabai -m window --insert south
+cmd + ctrl + alt + shift - up : $HOME/.local/bin/yabai -m window --focus north
+cmd + ctrl + alt + shift - k : $HOME/.local/bin/yabai -m window --swap north
+cmd + ctrl + alt + shift - d : $HOME/.local/bin/yabai -m window --insert north
+cmd + ctrl + alt + shift - right : $HOME/.local/bin/yabai -m window --focus east
+cmd + ctrl + alt + shift - l : $HOME/.local/bin/yabai -m window --swap east
+cmd + ctrl + alt + shift - f : $HOME/.local/bin/yabai -m window --insert east
+cmd + ctrl + alt + shift - z : $HOME/.local/bin/yabai -m window --toggle zoom-fullscreen
+cmd + ctrl + alt + shift - v : $HOME/.local/bin/yabai -m window --toggle float
+cmd + ctrl + alt + shift - x : $HOME/.local/bin/yabai -m window --toggle split
+cmd + ctrl + alt + shift - b : $HOME/.local/bin/yabai -m space --balance
+cmd + ctrl + alt + shift - q : $HOME/.local/bin/yabai -m window --insert stack
+cmd + ctrl + alt + shift - w : $HOME/.local/bin/yabai -m window --close
+cmd + ctrl + alt + shift - return : open -na Ghostty
+cmd + ctrl + alt + shift - space : $HOME/.local/bin/menu.sh
+cmd + ctrl + alt + shift - o : open -a Raycast
+cmd + ctrl + alt + shift - u : open -a "Brave Browser"
+cmd + ctrl + alt + shift - m : open -a Spotify
+cmd + ctrl + alt + shift - n : open -a Zed 2>/dev/null || open -a "Visual Studio Code"
+cmd + ctrl + alt + shift - y : open -na Ghostty --args --working-directory="$HOME" --window-save-state=never -e /bin/zsh -lic "exec yazi"
+cmd + ctrl + alt + shift - i : open -a 1Password 2>/dev/null || open -a Passwords
+cmd + ctrl + alt + shift - t : /opt/homebrew/bin/sketchybar --bar hidden=toggle
+cmd + ctrl + alt + shift - e : $HOME/.local/bin/bg_menu.sh
+cmd + ctrl + alt + shift - c : $HOME/.local/bin/theme_menu.sh
+cmd + ctrl + alt + shift - p : $HOME/.local/bin/omarchy-planner toggle
+cmd + ctrl + alt + shift - 0x2C : open -a TextEdit "$HOME/.config/pluto-mac/Keys.txt"
+cmd + ctrl + alt + shift - 0x18 : /usr/bin/python3 "$HOME/.config/sketchybar/plugins-omarchy/display.py" up
+cmd + ctrl + alt + shift - 0x1B : /usr/bin/python3 "$HOME/.config/sketchybar/plugins-omarchy/display.py" down
+cmd + ctrl + alt + shift - g : $HOME/.config/pluto-mac/toggle-sky
+cmd + ctrl + alt + shift - r ; resize
+resize < escape ; default
+resize < return ; default
+resize < h : $HOME/.local/bin/yabai -m window --resize right:-50:0 || $HOME/.local/bin/yabai -m window --resize left:-50:0
+resize < l : $HOME/.local/bin/yabai -m window --resize right:50:0 || $HOME/.local/bin/yabai -m window --resize left:50:0
+resize < j : $HOME/.local/bin/yabai -m window --resize bottom:0:50 || $HOME/.local/bin/yabai -m window --resize top:0:50
+resize < k : $HOME/.local/bin/yabai -m window --resize bottom:0:-50 || $HOME/.local/bin/yabai -m window --resize top:0:-50
+resize < 0x1B : $HOME/.local/bin/yabai -m window --ratio rel:-0.05
+resize < 0x18 : $HOME/.local/bin/yabai -m window --ratio rel:0.05
+cmd - return : open -na Ghostty
+cmd + shift - return : open -a "Brave Browser"
+cmd + shift - space : $HOME/.local/bin/menu.sh
+alt - space : open -a Raycast

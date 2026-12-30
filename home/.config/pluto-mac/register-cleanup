@@ -1,0 +1,5 @@
+#!/bin/bash
+set -e
+for event in space_changed window_destroyed space_created space_destroyed; do
+ "$HOME/.local/bin/yabai" -m signal --add label="pluto-clean-$event" event="$event" action='"$HOME/.config/pluto-mac/on-change"'
+done

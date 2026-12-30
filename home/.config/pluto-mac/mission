@@ -1,0 +1,63 @@
+#!/bin/bash
+set -eu
+# Only operate on the native Spaces bar. Leave an already-open overview alone.
+exec /usr/bin/osascript - "$@" <<'APPLESCRIPT'
+on run argv
+ set op to item 1 of argv
+ set expected to item 2 of argv as integer
+ set pos to item 3 of argv as integer
+ set num to item 4 of argv
+ tell application "System Events" to tell process "WindowManager"
+  if exists list 1 of group 1 of group 1 then error "Mission Control busy"
+ end tell
+ do shell script "/usr/bin/open -a 'Mission Control'"
+ tell application "System Events"
+  repeat 60 times
+   if exists list 1 of group 1 of group 1 of process "WindowManager" then exit repeat
+   delay 0.035
+  end repeat
+  tell process "WindowManager"
+   if not (exists list 1 of group 1 of group 1) then error "Spaces bar unavailable"
+   try
+    set g to group 1 of group 1
+    if (value of attribute "AXIdentifier" of g) is not "mc.spaces" then error "Unexpected interface"
+    if (count of UI elements of list 1 of g) is not expected then error "Desktop count changed"
+    if op is "add" or op is "create" then
+     if value of attribute "AXIdentifier" of button 1 of g is not "mc.spaces.add" then error "No add button"
+     click button 1 of g
+     repeat 45 times
+      if (count of UI elements of list 1 of g) > expected then exit repeat
+      delay 0.035
+     end repeat
+     if op is "create" and (count of UI elements of list 1 of g) is (expected + 1) then
+      repeat with targetItem in UI elements of list 1 of g
+       if (description of targetItem) is ("Exit to Desktop " & num) then
+        perform action "AXPress" of targetItem
+        return
+       end if
+      end repeat
+     end if
+    else
+     set dest to UI element pos of list 1 of g
+     if description of dest is not ("Exit to Desktop " & num) then error "Desktop moved"
+     if op is "close" then
+      do shell script quoted form of (item 5 of argv) & " guard " & (item 6 of argv) & " " & pos
+      perform action "AXRemoveDesktop" of dest
+      repeat 18 times
+       if (count of UI elements of list 1 of g) < expected then exit repeat
+       delay 0.035
+      end repeat
+     else if op is "focus" then
+      perform action "AXPress" of dest
+      return
+     end if
+    end if
+   on error msg
+    if exists list 1 of group 1 of group 1 then tell application "System Events" to key code 53
+    error msg
+   end try
+  end tell
+  if exists list 1 of group 1 of group 1 of process "WindowManager" then key code 53
+ end tell
+end run
+APPLESCRIPT

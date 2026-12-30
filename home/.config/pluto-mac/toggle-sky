@@ -1,0 +1,9 @@
+#!/bin/bash
+cd "$HOME/.config/pluto-mac" || exit 1
+if test -f static; then
+ mv static last-static
+ ./planet
+else
+ touch static
+ "$HOME/.local/bin/bg_menu.sh"
+fi

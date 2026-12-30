@@ -1,0 +1,9 @@
+#!/bin/bash
+cd "$HOME/.config/pluto-mac" || exit 1
+exec >>cleanup-events.log 2>&1
+sleep 1.5
+./desktop cleanup || exit
+sleep 5
+./desktop cleanup || exit
+sleep 3
+./desktop cleanup

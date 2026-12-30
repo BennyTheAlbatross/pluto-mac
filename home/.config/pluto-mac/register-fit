@@ -1,0 +1,5 @@
+#!/bin/bash
+for event in display_added display_removed display_resized space_created display_moved space_changed; do
+ "$HOME/.local/bin/yabai" -m signal --add label="pluto-fit-$event" event="$event" action='sleep 0.2; "$HOME/.config/pluto-mac/fit-bar"'
+done
+"$HOME/.config/pluto-mac/fit-bar"

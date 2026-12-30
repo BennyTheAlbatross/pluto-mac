@@ -1,0 +1,53 @@
+[mgr]
+cwd = { fg = "#ffffff", bg = "#008080", bold = true }
+hovered = { fg = "#ffffff", bg = "#008080", bold = true }
+preview_hovered = { underline = true }
+find_keyword = { fg = "#ffffff", bg = "#800000", bold = true }
+find_position = { fg = "#000000", bg = "#d0d0d0" }
+marker_selected = { fg = "#008080", bg = "#008080" }
+marker_copied = { fg = "#ffffff", bg = "#008080" }
+marker_cut = { fg = "#ffffff", bg = "#800000" }
+border_symbol = "│"
+border_style = { fg = "#a8a8a8" }
+
+[tabs]
+active = { fg = "#ffffff", bg = "#008080", bold = true }
+inactive = { fg = "#000000", bg = "#a8a8a8" }
+
+[status]
+separator_open = "["
+separator_close = "]"
+separator_style = { fg = "#808080", bg = "#a8a8a8" }
+mode_normal = { fg = "#ffffff", bg = "#008080", bold = true }
+mode_select = { fg = "#ffffff", bg = "#800000", bold = true }
+mode_unset = { fg = "#000000", bg = "#d0d0d0" }
+progress_label = { fg = "#ffffff", bold = true }
+progress_normal = { fg = "#008080", bg = "#808080" }
+progress_error = { fg = "#800000", bg = "#808080" }
+
+[which]
+cols = 3
+mask = { bg = "#000000" }
+cand = { fg = "#ffffff" }
+rest = { fg = "#a8a8a8" }
+desc = { fg = "#d0d0d0" }
+separator = " → "
+separator_style = { fg = "#008080" }
+
+[confirm]
+border = { fg = "#008080" }
+title = { fg = "#ffffff", bg = "#008080", bold = true }
+content = { fg = "#000000" }
+list = { fg = "#000000" }
+btn_yes = { fg = "#ffffff", bg = "#800000", bold = true }
+btn_no = { fg = "#000000", bg = "#a8a8a8" }
+
+[git]
+unknown = { fg = "#808080" }
+ignored = { fg = "#808080" }
+untracked = { fg = "#ffffff" }
+unstaged = { fg = "#800000" }
+staged = { fg = "#008080", bold = true }
+added = { fg = "#008080" }
+deleted = { fg = "#800000", bold = true }
+updated = { fg = "#ffffff" }

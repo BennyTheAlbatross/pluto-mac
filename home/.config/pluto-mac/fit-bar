@@ -1,0 +1,10 @@
+#!/bin/bash
+set -eu
+Y="$HOME/.local/bin/yabai"
+screens=$(/usr/bin/osascript -l JavaScript -e 'ObjC.import("AppKit"); let screens=$.NSScreen.screens,out={}; for(let i=0;i<screens.count;i++){let s=screens.objectAtIndex(i);out[ObjC.unwrap(s.deviceDescription.objectForKey("NSScreenNumber"))]=s.safeAreaInsets.top} JSON.stringify(out)')
+displays=$("$Y" -m query --displays)
+while read -r space padding; do
+  [[ -n "$space" ]] || continue
+  current=$("$Y" -m config --space "$space" top_padding) || continue
+  if [ "$current" != "$padding" ]; then "$Y" -m config --space "$space" top_padding "$padding"; fi
+done < <("$Y" -m query --spaces | /usr/bin/jq -r --argjson screens "$screens" --argjson displays "$displays" '.[] | select(."is-native-fullscreen" == false) | . as $s | ($displays[]|select(.index==$s.display)|.id|tostring) as $id | select($screens[$id]!=null) | "\(.index) \([5,37-$screens[$id]]|max)"')

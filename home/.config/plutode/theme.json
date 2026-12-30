@@ -1,0 +1,73 @@
+{
+  "name": "Pluto Neon",
+  "schema": 1,
+  "palette": {
+    "background": "#0b101b",
+    "foreground": "#dce7f5",
+    "face": "#20334b",
+    "light": "#a4b9d1",
+    "shadow": "#3a5877",
+    "dark": "#060a12",
+    "primary": "#41d9e8",
+    "secondary": "#2b4563",
+    "accent": "#b59aff",
+    "selection": "#285975",
+    "highlight": "#a4b9d1",
+    "warning": "#f2c879",
+    "error": "#ff7b99",
+    "success": "#6de0bd",
+    "active_border": "#41d9e8",
+    "inactive_border": "#3a5877",
+    "rofi_background": "#0b101b",
+    "rofi_utility": "#2b4563",
+    "rofi_shadow": "#3a5877",
+    "star_primary": "#b8e7f2",
+    "star_secondary": "#a4b9d1",
+    "star_accent": "#b59aff",
+    "cloud_primary": "#0c293a",
+    "cloud_secondary": "#201937",
+    "space_metal_dark": "#0b101b",
+    "space_metal_mid": "#20334b",
+    "space_metal_light": "#2b4563",
+    "space_metal_midlight": "#20334b",
+    "space_metal_sheen": "#2b4563",
+    "space_metal_edge": "#3a5877",
+    "space_metal_base": "#20334b",
+    "space_stroke": "#41d9e8",
+    "space_glow": "#41d9e8",
+    "space_glow_shadow": "#3041d9e8",
+    "space_label": "#41d9e8",
+    "visualizer_high": "#b59aff",
+    "visualizer_mid": "#41d9e8",
+    "visualizer_low": "#2b4563"
+  },
+  "opacity": {
+    "active": 1.0,
+    "inactive": 1.0,
+    "fullscreen": 1.0
+  },
+  "typography": {
+    "family": "JetBrains Mono",
+    "size": 11
+  },
+  "terminal": {
+    "ansi": [
+      "#141e30",
+      "#ff7b99",
+      "#6de0bd",
+      "#f2c879",
+      "#82aaff",
+      "#b59aff",
+      "#41d9e8",
+      "#a4b9d1",
+      "#5c7391",
+      "#ff9bb2",
+      "#92efd2",
+      "#ffdda0",
+      "#a4c1ff",
+      "#cebdff",
+      "#87edf5",
+      "#dce7f5"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+PLUTO NEON    /    yabai + skhd
+
+Quick launch (global)
+⌘ Return               New Ghostty terminal
+⌘ ⇧ Return             Brave
+⌘ ⇧ Space              Omarchy launcher
+⌥ Space                Raycast
+
+Mac shortcuts
+⌘ ⇧ 3 / 4 / 5          Screen / selection / screenshot toolbar
+Add Control to 3 or 4 to copy the screenshot to the clipboard.
+⌃ ⌘ F                  Native full screen in supported apps
+⌘ 1–9                  App shortcuts, including tab selection
+⌘ Space                Your system launcher
+
+Desktops
+⌥ 1–0                  Open or create a desktop (0 selects 10)
+⌥ ⇧ 1–0                Move and follow
+⌥ ⌃ ⇧ 1–0              Send without following
+⌥ Tab / ⌥ ⇧ Tab        Next / previous Space
+⌥ ⌃ Tab                Recent desktop
+Move and send require an existing desktop and a working native yabai move.
+The animated drag fallback is off. Mission Control can appear when adding
+or closing desktops. Empty desktops close after you leave them.
+
+Pluto shortcuts
+Hold ⌃ ⌥ ⇧ ⌘ together and press a key below.
+
+Arrows                 Focus a window
+H J K L                Swap left, down, up, right
+A S D F                Insert left, down, up, right
+X / Q / B              Change split / stack / balance
+Z / V / W              Zoom tile / float or tile / close window
+R                      Resize with H J K L or − =, then Esc or Return
+Space / O              Omarchy launcher / Raycast
+Return / U / Y         Ghostty / Brave / Yazi
+M / N / I              Spotify / editor / passwords
+P / T                  Planner / toggle SketchyBar
+E / C / G              Background / theme / toggle planetary wallpaper
+= / −                  Display controls
+/                      Open this guide
+
+Mouse
+⌘ drag / right-drag    Move / resize

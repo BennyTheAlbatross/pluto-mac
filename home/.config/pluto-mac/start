@@ -1,0 +1,46 @@
+#!/bin/bash
+export PATH="$HOME/.local/bin:/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin"
+P="$HOME/.config/pluto-mac"
+cd "$P" || exit 1
+test ! -e disabled || exit 0
+echo "Pluto login $(date)"
+trap 'exit 0' TERM INT HUP
+while ! pgrep -x Dock >/dev/null; do sleep 2; done
+if pgrep -x AeroSpace >/dev/null; then
+ echo "AeroSpace is running. Refusing to run two window managers."
+ exit 1
+fi
+cp -p bar "$HOME/.config/sketchybar/sketchybarrc" || exit 1
+source "$HOME/.config/sketchybar/theme.sh"
+borders style=square width=2.0 "active_color=$BORDER_ACTIVE" "inactive_color=$BORDER_INACTIVE" &
+"$HOME/.local/bin/omarchy-planner" start &
+"$HOME/.config/omarchy-cursor/apply.sh" &
+wm= keys= panel=
+while test ! -e disabled; do
+ if [[ -z $wm ]] || ! kill -0 "$wm" 2>/dev/null; then
+  if ! pgrep -x yabai >/dev/null; then
+   test ! -e ready || mv ready previous-ready
+   echo "Starting yabai $(date)"
+   "$HOME/.local/bin/yabai" -c "$HOME/.config/yabai/yabairc" &
+   wm=$!
+  fi
+ fi
+ if [[ -z $panel ]] || ! kill -0 "$panel" 2>/dev/null; then
+  if ! pgrep -x sketchybar >/dev/null; then
+   echo "Starting hotspot bar $(date)"
+   "$P/hotspot/sketchybar" &
+   panel=$!
+  fi
+ fi
+ if [[ -z $keys ]] || ! kill -0 "$keys" 2>/dev/null; then
+  if [[ -e ready ]] && ! pgrep -x skhd >/dev/null && ! ioreg -l -w0 -r -c IOHIDSystem | grep -q '"kCGSSessionSecureInputPID"=[1-9]'; then
+   echo "Starting skhd $(date)" >>keys.log
+   "$HOME/.local/bin/skhd" -c "$HOME/.config/skhd/skhdrc" 2>>keys.log &
+   keys=$!
+  fi
+ fi
+ if [[ -e ready && -n $wm && -n $panel && "$synced" != "$wm:$panel" ]]; then
+  if ./desktop sync; then synced="$wm:$panel"; fi
+ fi
+ if [[ -z $keys ]]; then sleep 1; else sleep 5; fi
+done

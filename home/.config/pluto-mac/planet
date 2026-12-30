@@ -1,0 +1,5 @@
+#!/bin/bash
+set -eu
+cd "$HOME/.config/pluto-mac"
+[[ ! -e static && "$(cat "$HOME/.local/state/omarchy-mac/current-theme")" == pluto-neon ]] || exit 0
+exec ./desktop sync
