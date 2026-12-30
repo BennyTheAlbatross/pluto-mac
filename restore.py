@@ -24,7 +24,7 @@ if binpath/'yabai' not in items:
         items[binpath/name]=exe.resolve()
     for name in ['omarchy-planner','omarchy-vpn','omarchy-quit-app']:
         items[binpath/name]=root/'build'/name
-    for name in ['PlutoWrap','PlutoStars','sky','hotspot/sketchybar']:
+    for name in ['PlutoWrap','PlutoStars','carry','sky','hotspot/sketchybar']:
         items[cfg/name]=root/'build'/Path(name).name
     items[Path('.local/share/omarchy-mac/OmarchyPicker.app/Contents/MacOS/omarchy-picker')]=root/'build/omarchy-picker'
     mouse=Path('/Applications/Mousecape.app/Contents/MacOS/mousecloak')

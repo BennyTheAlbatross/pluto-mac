@@ -80,6 +80,47 @@ def click(dest,cur):
  retry=next((s for s in rows if s['id']==dest['id']),None)
  if retry and retry['windows']:
   focus(retry)
+def carry(win,src,dst,send):
+ # Re-read IDs after the native attempt. Never route an entire application.
+ rows=query('spaces')
+ if not src or len(query('displays'))!=1:raise ValueError('Carry needs one display')
+ def distance(rows,start,end):
+  a=next(i for i,s in enumerate(rows) if s['id']==start and s['has-focus'])
+  b=next(i for i,s in enumerate(rows) if s['id']==end)
+  if any(s['is-native-fullscreen'] for s in rows[min(a,b):max(a,b)+1]):
+   raise ValueError('Cannot carry through full screen')
+  return b-a
+ steps=distance(rows,src['id'],dst['id'])
+ current=json.loads(y('query','--windows','--window'))
+ if current['id']!=win or current['is-sticky'] or current['is-native-fullscreen']:
+  raise ValueError('Focused window changed or cannot move')
+ if not any(s['id']==src['id'] and win in s['windows'] for s in rows):
+  raise ValueError('Window left source')
+ def wait(sid):
+  for _ in range(20):
+   rows=query('spaces')
+   if (any(s['id']==dst['id'] and win in s['windows'] for s in rows)
+       and any(s['id']==sid and s['has-focus'] for s in rows)):
+    return rows
+   time.sleep(.05)
+  raise RuntimeError('Window or desktop did not reach destination')
+ # Detach before macOS switches so yabai does not leave a stale BSP leaf.
+ tiled=not current['is-floating'] and src['type']=='bsp'
+ if tiled:y('window',win,'--toggle','float')
+ try:
+  if json.loads(y('query','--windows','--window'))['id']!=win:
+   raise ValueError('Focus changed')
+  sp.run([P/'carry',str(win),str(steps)],check=True)
+  rows=wait(dst['id'])
+ finally:
+  if tiled:
+   after=json.loads(y('query','--windows','--window',win))
+   if after['is-floating']:y('window',win,'--toggle','float')
+ if send:
+  back=distance(rows,dst['id'],src['id'])
+  sp.run([P/'carry','0',str(back)],check=True)
+  wait(src['id'])
+
 def run(op,target=None):
  rows=query('spaces')
  if not rows:return
@@ -147,11 +188,15 @@ def run(op,target=None):
  if win:
   def arrived():
    return any(s['id']==dest['id'] and win in s['windows'] for s in query('spaces'))
-  try:y('window',win,'--space',dest['index'])
-  except sp.CalledProcessError:pass
-  for _ in range(5):
-   if arrived():break
-   time.sleep(.055)
+  # macOS 27.3 rejects the bridge but yabai still retiles and changes focus.
+  import platform
+  if platform.mac_ver()[0].split('.')[:2]!=['27','3']:
+   try:y('window',win,'--space',dest['index'])
+   except sp.CalledProcessError:pass
+   for _ in range(5):
+    if arrived():break
+    time.sleep(.055)
+  if not arrived():carry(win,cur,dest,op=='send')
   if not arrived():raise RuntimeError('Move not confirmed')
   refresh(slots(query('spaces')),False)
   if op=='send':return

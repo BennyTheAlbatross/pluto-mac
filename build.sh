@@ -7,6 +7,7 @@ p=home/.config/pluto-mac
 make -C "$p/hotspot" ODIR="$out/obj" arm64
 cp "$out/obj/sketchybar" "$out/sketchybar"
 clang -fobjc-arc -O2 "$p/sky.m" -framework Cocoa -o "$out/sky"
+clang -fobjc-arc -O2 "$p/carry.m" -framework Cocoa -o "$out/carry"
 clang -fobjc-arc -O2 "$p/PlutoStars.m" -framework Cocoa -framework QuartzCore -framework IOKit -o "$out/PlutoStars"
 swiftc -O "$p"/wrap-source/*.swift -o "$out/PlutoWrap"
 swiftc -O source/omarchy-picker.swift -o "$out/omarchy-picker"

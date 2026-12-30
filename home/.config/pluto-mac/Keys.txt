@@ -16,10 +16,11 @@ Add Control to 3 or 4 to copy the screenshot to the clipboard.
 Desktops
 ⌥ 1–0                  Open or create a desktop (0 selects 10)
 ⌥ ⇧ 1–0                Move and follow
-⌥ ⌃ ⇧ 1–0              Send without following
+⌥ ⌃ ⇧ 1–0              Send and return
 ⌥ Tab / ⌥ ⇧ Tab        Next / previous Space
 ⌥ ⌃ Tab                Recent desktop
-Move and send require an existing desktop and a working native yabai move.
+Open the destination first. Release the keys and keep the mouse still.
+On macOS 27.3 moves use Control–Left/Right. Send slides back afterward.
 The animated drag fallback is off. Mission Control can appear when adding
 or closing desktops. Empty desktops close after you leave them.
 

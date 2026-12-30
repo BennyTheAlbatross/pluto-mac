@@ -43,13 +43,21 @@ Approve the macOS permissions in the restore guide and log out and back in. Leav
 | ⌘ ⇧ Space | Pluto menu |
 | ⌥ Space | Raycast |
 | ⌥ 1–0 | Open or create desktop 1–10 |
+| ⌥ ⇧ Number | Move the selected window and follow it |
+| ⌥ ⌃ ⇧ Number | Send the selected window and return |
 | ⌥ Tab / ⌥ ⇧ Tab | Next / previous Space |
 | ⌃ ⌥ ⇧ ⌘ P | Planner |
 | ⌘ drag / right-drag | Move / resize |
 
 [All shortcuts](home/.config/pluto-mac/Keys.txt) · [skhd bindings](home/.config/skhd/skhdrc) · [yabai rules](home/.config/yabai/yabairc)
 
-**Known limitation.** Moving a window between existing Spaces can fail on this macOS version. Pluto checks the result and leaves the animated drag fallback disabled. Mission Control may briefly appear when desktops are created or closed. The hotspot and dynamic desktop creation are designed for one display. This setup does not change SIP or install a scripting addition.
+### Moving between desktops
+
+Open the destination first. On macOS 27.3 Pluto skips the [rejected yabai move](https://github.com/asmvik/yabai/issues/2853). On other versions it tries yabai first and checks the window ID. The [carry helper](home/.config/pluto-mac/carry.m) briefly holds the title bar and uses native Control–Left/Right. Release the shortcut and keep the pointer still. Send slides back after the window arrives. Neither command opens Mission Control for the transfer.
+
+Enable both Move left/right a space shortcuts under Keyboard → Keyboard Shortcuts → Mission Control. The helper needs Accessibility and event posting permission. It targets one display and normal desktops with no full-screen app in between. Very narrow windows, custom title bars and apps with no draggable top strip may fail. Creating and closing desktops can still briefly show Mission Control. No SIP changes or scripting addition are required.
+
+When upgrading, rebuild and install the new helper alongside the desktop script. After setup, run `python3 tests/moves.py 8 9` on an idle desktop, substituting two other occupied desktop numbers. The test opens two disposable windows and exercises the actual shortcuts, so expect desktop switches.
 
 ## Baseline and credits
 

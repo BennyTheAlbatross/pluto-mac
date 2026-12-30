@@ -20,7 +20,7 @@ with tempfile.TemporaryDirectory() as tmp:
         assert executable.parent==p and os.access(executable,os.X_OK)
     assert len(list((home/'Pictures/omarchy-themes/pluto-neon').glob('*.png')))==10
     assert (home/'.config/sketchybar/sketchybarrc').read_bytes()==(p/'bar').read_bytes()
-    for f in ['hotspot/sketchybar','sky','desktop','mission','register-fit','register-cleanup']:
+    for f in ['hotspot/sketchybar','carry','sky','desktop','mission','register-fit','register-cleanup']:
         assert os.access(p/f,os.X_OK),f
     for f in ['skhd','yabai','omarchy-planner','omarchy-vpn','menu.sh']:
         assert os.access(home/'.local/bin'/f,os.X_OK),f
