@@ -12,6 +12,18 @@ with tempfile.TemporaryDirectory() as tmp:
         if f.suffix=='.py' or f==p/'desktop':compile(f.read_text(),str(f),'exec')
         if f.suffix=='.sh' or b'bash' in f.open('rb').read(40).split(b'\n')[0]:
             subprocess.run(['bash','-n',f],check=True)
+    bindings=(home/'.config/skhd/skhdrc').read_text().splitlines()
+    for key,command in {
+        'cmd - f':'$HOME/.local/bin/yabai -m window --toggle zoom-fullscreen',
+        'cmd - return':'open -na Ghostty',
+        'cmd + shift - return':'open -a "Brave Browser"',
+        'cmd + shift - space':'$HOME/.local/bin/menu.sh',
+        'alt - space':'open -a Raycast',
+    }.items():
+        assert [line for line in bindings if line.startswith(key+' : ')]==[key+' : '+command],key
+    for mods in ['cmd + shift','cmd + ctrl + shift']:
+        for digit in '345':
+            assert not any(line.startswith(f'{mods} - {digit} :') for line in bindings)
     agents=list((home/'Library/LaunchAgents').glob('*.plist'))
     assert len(agents)==3
     for f in agents:

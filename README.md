@@ -38,6 +38,8 @@ Approve the macOS permissions in the restore guide and log out and back in. Leav
 
 | Shortcut | Action |
 | --- | --- |
+| ⌘ F | Fill the desktop or restore the tile (overrides Find) |
+| ⌃ ⌘ F | Native macOS full screen in supported apps |
 | ⌘ Return | New Ghostty window |
 | ⌘ ⇧ Return | Brave |
 | ⌘ ⇧ Space | Pluto menu |

@@ -1,6 +1,7 @@
 PLUTO NEON    /    yabai + skhd
 
-Quick launch (global)
+Essential shortcuts (global)
+⌘ F                    Fill desktop / restore tile (overrides Find)
 ⌘ Return               New Ghostty terminal
 ⌘ ⇧ Return             Brave
 ⌘ ⇧ Space              Omarchy launcher
