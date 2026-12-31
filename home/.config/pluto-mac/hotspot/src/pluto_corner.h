@@ -1,9 +1,10 @@
 // Local Pluto patch. Coordinates are global display points, origin top left.
 #include <ApplicationServices/ApplicationServices.h>
+#include <unistd.h>
 #include "bar.h"
 static double corner_since, left_since;
 static bool borrowed;
-static bool menu_tracking(void) {
+static bool menu_tracking(CGRect display) {
   CFArrayRef list = CGWindowListCopyWindowInfo(kCGWindowListOptionOnScreenOnly|kCGWindowListExcludeDesktopElements,kCGNullWindowID);
   if (!list) return false;
   bool open=false;
@@ -12,10 +13,14 @@ static bool menu_tracking(void) {
     int layer=0;
     CFNumberRef n=CFDictionaryGetValue(w,kCGWindowLayer);
     if(!n || !CFNumberGetValue(n,kCFNumberIntType,&layer))continue;
+    // WindowServer can list our parked popups as on-screen at (-9999,-9999).
+    int owner=0;
+    CFNumberRef pid=CFDictionaryGetValue(w,kCGWindowOwnerPID);
+    if(pid && CFNumberGetValue(pid,kCFNumberIntType,&owner) && owner==getpid())continue;
     CGRect r;
     if(layer>=kCGPopUpMenuWindowLevel && layer<=kCGPopUpMenuWindowLevel+2 &&
        CGRectMakeWithDictionaryRepresentation(CFDictionaryGetValue(w,kCGWindowBounds),&r)
-       && r.size.height>12 && r.size.width>24){open=true;break;}
+       && CGRectIntersectsRect(display,r) && r.size.height>12 && r.size.width>24){open=true;break;}
   }
   CFRelease(list);
   return open;
@@ -57,7 +62,7 @@ static void pluto_poll(CFRunLoopTimerRef timer,void *ctx){
     if((x>=0 && x<display.size.width && y>=0 && y<39)||down){left_since=0;return;}
     if(!left_since)left_since=now;
     if(now-left_since>=.23) {
-      if(menu_tracking()){left_since=now;return;}
+      if(menu_tracking(display)){left_since=now;return;}
       pluto_hide(false);
     }
   }

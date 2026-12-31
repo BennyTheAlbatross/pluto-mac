@@ -55,8 +55,8 @@ asan: CFLAGS=-std=c99 -Wall -g -fsanitize=address -fsanitize=undefined -fno-omit
 asan: clean arm64
 	./bin/sketchybar
 
-$(ODIR)/sketchybar: $(SRC)/sketchybar.c $(OBJ) | $(ODIR)
-	$(CC) $(CFLAGS) $^ -o $@ $(LIBS)
+$(ODIR)/sketchybar: $(SRC)/sketchybar.c $(SRC)/pluto_corner.h $(OBJ) | $(ODIR)
+	$(CC) $(CFLAGS) $(filter-out %.h,$^) -o $@ $(LIBS)
 
 $(ODIR)/%.o: $(SRC)/%.c $(SRC)/%.h | $(ODIR)
 	$(CC) -c -o $@ $< $(CFLAGS)
